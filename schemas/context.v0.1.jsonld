@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "codemeta": "https://codemeta.github.io/terms/",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "aeco": "https://awesome-aeco.org/vocab/v0.1#",
+
+    "id": "@id",
+    "name": "schema:name",
+    "summary": "schema:description",
+    "homepage": { "@id": "schema:url", "@type": "@id" },
+    "repository": { "@id": "schema:codeRepository", "@type": "@id" },
+    "documentation": { "@id": "schema:softwareHelp", "@type": "@id" },
+    "spdx": "spdx:licenseId",
+    "pricing_model": "aeco:pricingModel",
+    "osi_approved": "aeco:osiApproved",
+    "form_factor": "aeco:formFactor",
+    "deployment": "aeco:deploymentModel",
+    "architecture_notes": "aeco:architectureNotes",
+    "programming_languages": "schema:programmingLanguage",
+    "interfaces": "aeco:exposesInterface",
+    "extends": "aeco:extendsHost",
+    "integrates_with": "aeco:integratesWith",
+    "os": "schema:operatingSystem",
+    "runtimes": "schema:softwareRequirements",
+    "external_dependencies": "codemeta:softwareSuggestions",
+    "capabilities": "aeco:providesCapability",
+    "highlights": "schema:featureList",
+    "reads": "aeco:readsFormat",
+    "writes": "aeco:writesFormat",
+    "validates": "aeco:validatesFormat",
+    "disciplines": "aeco:targetDiscipline",
+    "lifecycle_stages": "aeco:lifecycleStage",
+    "bim_dimensions": "aeco:bimDimension",
+    "openbim_standards": "aeco:supportsOpenBIMStandard",
+    "status": "codemeta:developmentStatus"
+  }
+}

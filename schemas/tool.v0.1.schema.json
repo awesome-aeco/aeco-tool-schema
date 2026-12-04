@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-aeco.org/schemas/tool/v0.1.json",
+  "title": "SoftwareToolProfile",
+  "description": "Layered, domain-extensible schema for cataloging software tools, their features, system descriptions, requirements, I/O interoperability, and AECO domain metadata.",
+  "type": "object",
+  "required": ["id", "name", "summary", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "format": "uri" },
+    "@context": { "type": ["string", "object"] },
+    "@type": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["SoftwareApplication"]
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable URL-safe slug identifier."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "Concise, neutral 1-2 sentence description of what the tool does."
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "homepage": { "type": ["string", "null"], "format": "uri" },
+        "repository": { "type": ["string", "null"], "format": "uri" },
+        "documentation": { "type": ["string", "null"], "format": "uri" },
+        "package_registries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ecosystem", "identifier"],
+            "additionalProperties": false,
+            "properties": {
+              "ecosystem": {
+                "enum": [
+                  "pypi",
+                  "npm",
+                  "nuget",
+                  "crates",
+                  "conda",
+                  "docker",
+                  "github-releases",
+                  "food4rhino",
+                  "autodesk-appstore",
+                  "blender-extensions"
+                ]
+              },
+              "identifier": { "type": "string", "minLength": 1 },
+              "url": { "type": ["string", "null"], "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spdx": { "type": ["string", "null"], "description": "Exact SPDX license expression." },
+        "label": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "pricing_model": {
+          "enum": ["open-source", "free", "freemium", "commercial", "open-core", "academic", null]
+        },
+        "osi_approved": { "type": ["boolean", "null"] },
+        "note": { "type": ["string", "null"] },
+        "source": { "enum": ["github", "curated", "override", "manifest", "vendor", null] }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Packaging, deployment model, programming languages, interfaces, and host/integration relations.",
+      "properties": {
+        "form_factor": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "desktop-app",
+              "web-app",
+              "mobile-app",
+              "cli",
+              "library",
+              "sdk",
+              "plugin",
+              "api-service",
+              "mcp-server",
+              "workflow-node",
+              "dataset",
+              "specification"
+            ]
+          }
+        },
+        "deployment": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["local", "cloud-saas", "self-hosted", "embedded", "hybrid"] }
+        },
+        "architecture_notes": {
+          "type": ["string", "null"],
+          "description": "Brief system description (e.g. C++ geometry kernel with Python bindings; browser WebAssembly)."
+        },
+        "programming_languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "interfaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "gui",
+              "web-ui",
+              "cli",
+              "python-api",
+              "dotnet-api",
+              "cpp-api",
+              "js-ts-api",
+              "rust-api",
+              "rest-api",
+              "graphql",
+              "grpc",
+              "mcp",
+              "visual-programming"
+            ]
+          }
+        },
+        "extends": {
+          "type": "array",
+          "description": "Host platforms this tool plugs into.",
+          "items": {
+            "type": "object",
+            "required": ["host"],
+            "additionalProperties": false,
+            "properties": {
+              "host": { "type": "string", "minLength": 1 },
+              "versions": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "integrates_with": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OS, runtime, hardware, and external dependency prerequisites.",
+      "properties": {
+        "os": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["windows", "macos", "linux", "web", "ios", "android", "cross-platform"] }
+        },
+        "runtimes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gpu_required": { "type": ["boolean", "null"] },
+            "min_ram_gb": { "type": ["number", "null"], "minimum": 0 },
+            "notes": { "type": ["string", "null"] }
+          }
+        },
+        "external_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Normalized capabilities and factual feature highlights.",
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "highlights": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "io": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Directional data format interoperability.",
+      "properties": {
+        "reads": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "writes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "validates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "description": "Domain-specific classification namespaces (extensible).",
+      "properties": {
+        "aeco": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": { "type": ["string", "null"] },
+            "disciplines": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "architecture",
+                  "structural",
+                  "mep",
+                  "civil-infrastructure",
+                  "landscape",
+                  "geotechnical",
+                  "construction-management",
+                  "cost-management",
+                  "facility-management",
+                  "sustainability-energy",
+                  "urban-gis",
+                  "cross-discipline"
+                ]
+              }
+            },
+            "lifecycle_stages": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "planning",
+                  "concept-design",
+                  "detailed-design",
+                  "engineering",
+                  "procurement",
+                  "construction",
+                  "handover",
+                  "operations",
+                  "decommissioning"
+                ]
+              }
+            },
+            "bim_dimensions": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["2D", "3D", "4D", "5D", "6D", "7D"] }
+            },
+            "openbim_standards": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["active", "maintenance", "archived", "experimental", "unknown", null] },
+        "last_verified": { "type": ["string", "null"], "format": "date" },
+        "enrichment_source": {
+          "enum": ["author", "maintainer", "automated-repo", "llm-assisted", "mixed", null]
+        }
+      }
+    }
+  }
+}

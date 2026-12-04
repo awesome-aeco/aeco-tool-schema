@@ -1,0 +1,28 @@
+# AECO Tool Schema
+
+> An open, layered JSON Schema (Draft 2020-12) and JSON-LD specification for encoding, cataloging, and structuring software tools—covering general metadata, system descriptions, runtime requirements, normalized capabilities, directional data format I/O, and AECO domain semantics. Designed for Awesome AECO and extensible to other technical domains.
+
+## Specification files
+
+- [JSON Schema (`schemas/tool.v0.1.schema.json`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/schemas/tool.v0.1.schema.json): Canonical Draft 2020-12 schema for a `SoftwareToolProfile`. Only `id`, `name`, `summary`, and `links` are required; `system`, `requirements`, `features`, `io`, `domain`, and `provenance` are optional and incrementally enrichable.
+- [JSON-LD Context (`schemas/context.v0.1.jsonld`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/schemas/context.v0.1.jsonld): Semantic Web bridge mapping profile fields onto `schema.org`, `CodeMeta`, `SPDX`, and the `aeco:` namespace.
+- [Controlled Vocabularies (`vocabularies/v0.1.json`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/vocabularies/v0.1.json): Machine-readable lists of allowed `form_factor`, `deployment`, `interfaces`, `pricing_model`, `os`, `capabilities`, `formats`, `aeco.disciplines`, `aeco.lifecycle_stages`, and `aeco.bim_dimensions`.
+- [Ontology & Design Guide (`docs/ontology.md`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/docs/ontology.md): Layered architecture, entity-relationship model, and alignment with Schema.org, CodeMeta, SPDX, EDAM, and OntoSoft.
+- [Validator (`scripts/validate.py`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/scripts/validate.py): Zero-dependency Python 3.9+ validator supporting `--strict-vocab`.
+
+## Reference examples
+
+- [IfcOpenShell (`examples/ifcopenshell.json`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/examples/ifcopenshell.json): Open-source C++/Python library, CLI, and geometry kernel.
+- [pyRevit (`examples/pyrevit.json`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/examples/pyrevit.json): Plugin/SDK extending Autodesk Revit.
+- [3D House Planner (`examples/3d-house-planner.json`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/examples/3d-house-planner.json): Browser-based SaaS tool without a public GitHub repository.
+
+## Contributing & Agent Guidance
+
+- [Agent Instructions (`AGENTS.md`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/AGENTS.md): Rules, schema-sync checklist, and validation commands for AI coding agents.
+- [Contributing Guide (`CONTRIBUTING.md`)](https://raw.githubusercontent.com/awesome-aeco/aeco-tool-schema/main/CONTRIBUTING.md): How to propose vocabulary terms, examples, or self-declare `.aeco-tool.json` in a tool repository.
+
+## Awesome AECO Ecosystem
+
+- [Awesome-AECO](https://github.com/awesome-aeco/Awesome-AECO): Curated list, `data/profiles/`, and `build_catalog.py` (merges local and upstream `.aeco-tool.json` profiles into `catalog.json` schema v3).
+- [awesome-aeco-mcp](https://github.com/awesome-aeco/awesome-aeco-mcp): Model Context Protocol server exposing structured profile filters in `search_tools` and profile details in `get_tool`.
+- [awesome-aeco.org](https://awesome-aeco.org/): Web directory and hub (`awesome-aeco/awesome-aeco.github.io`).

@@ -1,0 +1,41 @@
+name: Validate schema and examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install jsonschema
+        run: python -m pip install --upgrade pip jsonschema
+
+      - name: Check JSON syntax of schemas and vocabularies
+        run: |
+          python3 -c "
+          import glob, json
+          for path in sorted(glob.glob('schemas/*') + glob.glob('vocabularies/*.json')):
+              json.load(open(path, encoding='utf-8'))
+              print('OK', path)
+          "
+
+      - name: Validate examples with jsonschema
+        run: python3 scripts/validate.py --strict-vocab examples/
+
+      - name: Validate examples with zero-dependency fallback
+        run: |
+          python3 -c "
+          import sys
+          sys.modules['jsonschema'] = None
+          import runpy
+          sys.argv = ['scripts/validate.py', '--strict-vocab', 'examples/']
+          runpy.run_path('scripts/validate.py', run_name='__main__')
+          "
