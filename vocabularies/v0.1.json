@@ -140,6 +140,7 @@
     "CSV",
     "JSON",
     "XML",
+    "XER",
     "BACnet",
     "Modbus",
     "OPC-UA"
