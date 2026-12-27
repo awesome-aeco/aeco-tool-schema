@@ -76,6 +76,18 @@
           "enum": ["open-source", "free", "freemium", "commercial", "open-core", "academic", null]
         },
         "osi_approved": { "type": ["boolean", "null"] },
+        "sso_paywalled": {
+          "type": ["boolean", "null"],
+          "description": "True when OIDC, SAML, or SCIM SSO is gated behind a paid tier."
+        },
+        "audit_logs_paywalled": {
+          "type": ["boolean", "null"],
+          "description": "True when audit logs are gated behind a paid tier."
+        },
+        "copyleft_scope": {
+          "enum": ["none", "file", "library", "network-agpl", "mixed-monorepo", null],
+          "description": "Granularity of copyleft obligations or mixed licensing across a monorepo."
+        },
         "note": { "type": ["string", "null"] },
         "source": { "enum": ["github", "curated", "override", "manifest", "vendor", null] }
       }
@@ -157,6 +169,14 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
+        },
+        "footprint_tier": {
+          "enum": ["lightweight", "moderate", "heavy", null],
+          "description": "Self-hosted operational footprint (lightweight: 1-2 containers/binary; heavy: 9+ services)."
+        },
+        "mcp_native": {
+          "type": ["boolean", "null"],
+          "description": "True when an official MCP server is built in or officially maintained."
         }
       }
     },
@@ -226,6 +246,14 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
+        },
+        "data_exit": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Supported full-state data export mechanisms.",
+          "items": {
+            "enum": ["sql-dump", "sqlite-file", "json-ld", "parquet", "csv-xlsx", "full-api-export"]
+          }
         }
       }
     },

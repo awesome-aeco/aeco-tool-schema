@@ -99,7 +99,9 @@
     "ai-agent-tooling",
     "robotics-fabrication",
     "gis-mapping",
-    "sample-data"
+    "sample-data",
+    "erp-business-operations",
+    "contract-management"
   ],
   "formats": [
     "IFC",
@@ -141,11 +143,34 @@
     "JSON",
     "XML",
     "XER",
+    "MPP",
+    "MSPDI",
+    "UBL",
     "BACnet",
     "Modbus",
     "OPC-UA"
   ],
   "aeco": {
+    "footprint_tier": [
+      "lightweight",
+      "moderate",
+      "heavy"
+    ],
+    "copyleft_scope": [
+      "none",
+      "file",
+      "library",
+      "network-agpl",
+      "mixed-monorepo"
+    ],
+    "data_exit": [
+      "sql-dump",
+      "sqlite-file",
+      "json-ld",
+      "parquet",
+      "csv-xlsx",
+      "full-api-export"
+    ],
     "disciplines": [
       "architecture",
       "structural",
